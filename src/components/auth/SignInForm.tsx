@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 
 const fieldClass =
-  "w-full rounded-xl border border-[#e4dfd9] bg-[#f5f3f0] px-4 py-3 text-[15px] text-[#1d1b1a] outline-none transition placeholder:text-[#9a9189] focus:border-[#c4232f] focus:ring-4 focus:ring-[#fbe9ea] dark:border-[#353029] dark:bg-[#161413] dark:text-[#f3efea] dark:placeholder:text-[#6f675f] dark:focus:border-[#e0484f] dark:focus:ring-[#3a1d1f]";
+  "w-full rounded-xl border border-[#e4dfd9] bg-[#f5f3f0] px-4 py-3 text-[15px] text-[#1d1b1a] outline-none transition placeholder:text-[#9a9189] focus:border-[#00A69D] focus:ring-4 focus:ring-[#E0F7F5] dark:border-[#353029] dark:bg-[#161413] dark:text-[#f3efea] dark:placeholder:text-[#6f675f] dark:focus:border-[#00D2C8] dark:focus:ring-[#0B3A37]";
 
 export default function SignInForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -40,7 +40,7 @@ export default function SignInForm() {
   return (
     <div>
       <div className="mb-8">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#c4232f] dark:text-[#e0484f]">
+        <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#00A69D] dark:text-[#00D2C8]">
           Staff sign in
         </p>
         <h1 className="mt-2 text-[28px] font-semibold tracking-[-0.01em] text-[#1d1b1a] dark:text-[#f3efea]">
@@ -113,7 +113,7 @@ export default function SignInForm() {
               type="checkbox"
               checked={keepSignedIn}
               onChange={(e) => setKeepSignedIn(e.target.checked)}
-              className="h-4 w-4 cursor-pointer accent-[#c4232f] dark:accent-[#e0484f]"
+              className="h-4 w-4 cursor-pointer accent-[#00A69D] dark:accent-[#00D2C8]"
             />
             Keep me signed in
           </label>
@@ -122,7 +122,7 @@ export default function SignInForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full rounded-xl bg-[#c4232f] px-4 py-3.5 text-[15px] font-semibold text-white transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#fbe9ea] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#e0484f] dark:focus-visible:ring-[#3a1d1f]"
+          className="w-full rounded-xl bg-[#00A69D] px-4 py-3.5 text-[15px] font-semibold text-white transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#E0F7F5] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#00968D] dark:focus-visible:ring-[#0B3A37]"
         >
           {isSubmitting ? "Signing in…" : "Sign in"}
         </button>

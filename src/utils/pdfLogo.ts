@@ -1,29 +1,55 @@
-// Shared Mercy Corps logo for PDF headers (drawn top-right).
-// The logo is fetched once from /public and cached as a data URL so the
-// synchronous PDF generators can stamp it without async plumbing.
+// Shared Prosper Global logo for PDF headers (drawn top-right).
+// The source asset is an SVG (vector logos don't ship a raster file), so it's
+// fetched once and rasterized to PNG via an offscreen <canvas> — jsPDF's
+// addImage() needs actual raster bytes, it can't embed SVG directly — then
+// cached as a data URL so the synchronous PDF generators can stamp it
+// without async plumbing.
+
+const LOGO_SVG_PATH = "/images/logo/prosper-global-logo.svg";
+const RASTER_SCALE = 4; // render at 4x the SVG's native 173x36 for crisp print output
 
 let cached: string | null = null;
 let loading: Promise<string | null> | null = null;
+
+function rasterizeSvg(svgText: string): Promise<string | null> {
+    return new Promise((resolve) => {
+        const img = new Image();
+        const blobUrl = URL.createObjectURL(new Blob([svgText], { type: "image/svg+xml" }));
+        img.onload = () => {
+            try {
+                const canvas = document.createElement("canvas");
+                canvas.width = img.width * RASTER_SCALE;
+                canvas.height = img.height * RASTER_SCALE;
+                const ctx = canvas.getContext("2d");
+                if (!ctx) return resolve(null);
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                resolve(canvas.toDataURL("image/png"));
+            } catch {
+                resolve(null);
+            } finally {
+                URL.revokeObjectURL(blobUrl);
+            }
+        };
+        img.onerror = () => {
+            URL.revokeObjectURL(blobUrl);
+            resolve(null);
+        };
+        img.src = blobUrl;
+    });
+}
 
 export function preloadPdfLogo(): Promise<string | null> {
     if (cached) return Promise.resolve(cached);
     if (loading) return loading;
     if (typeof window === "undefined") return Promise.resolve(null);
 
-    loading = fetch("/images/logo/brand-logo.png")
-        .then((r) => (r.ok ? r.blob() : Promise.reject(new Error("logo fetch failed"))))
-        .then(
-            (blob) =>
-                new Promise<string | null>((resolve) => {
-                    const reader = new FileReader();
-                    reader.onloadend = () => {
-                        cached = typeof reader.result === "string" ? reader.result : null;
-                        resolve(cached);
-                    };
-                    reader.onerror = () => resolve(null);
-                    reader.readAsDataURL(blob);
-                })
-        )
+    loading = fetch(LOGO_SVG_PATH)
+        .then((r) => (r.ok ? r.text() : Promise.reject(new Error("logo fetch failed"))))
+        .then(rasterizeSvg)
+        .then((dataUrl) => {
+            cached = dataUrl;
+            return cached;
+        })
         .catch(() => null);
 
     return loading;

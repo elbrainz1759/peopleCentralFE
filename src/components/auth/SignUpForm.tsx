@@ -136,11 +136,11 @@ export default function SignUpForm({ onSuccess }: { onSuccess?: () => void }) {
   };
 
   const fieldClass =
-    "w-full rounded-xl border border-[#e4dfd9] bg-[#f5f3f0] px-4 py-3 text-[15px] text-[#1d1b1a] outline-none transition placeholder:text-[#9a9189] focus:border-[#c4232f] focus:ring-4 focus:ring-[#fbe9ea] dark:border-[#353029] dark:bg-[#161413] dark:text-[#f3efea] dark:placeholder:text-[#6f675f] dark:focus:border-[#e0484f] dark:focus:ring-[#3a1d1f]";
+    "w-full rounded-xl border border-[#e4dfd9] bg-[#f5f3f0] px-4 py-3 text-[15px] text-[#1d1b1a] outline-none transition placeholder:text-[#9a9189] focus:border-[#00A69D] focus:ring-4 focus:ring-[#E0F7F5] dark:border-[#353029] dark:bg-[#161413] dark:text-[#f3efea] dark:placeholder:text-[#6f675f] dark:focus:border-[#00D2C8] dark:focus:ring-[#0B3A37]";
   const labelClass = "text-[13px] font-semibold text-[#1d1b1a] dark:text-[#f3efea]";
   const requiredMark = <span className="text-[#c4232f]"> *</span>;
   const primaryBtn =
-    "w-full rounded-xl bg-[#c4232f] px-4 py-3.5 text-[15px] font-semibold text-white transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#fbe9ea] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#e0484f] dark:focus-visible:ring-[#3a1d1f]";
+    "w-full rounded-xl bg-[#00A69D] px-4 py-3.5 text-[15px] font-semibold text-white transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#E0F7F5] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#00968D] dark:focus-visible:ring-[#0B3A37]";
   const secondaryBtn =
     "w-full rounded-xl border border-[#e4dfd9] bg-transparent px-4 py-3.5 text-[15px] font-semibold text-[#1d1b1a] transition hover:bg-[#f5f3f0] dark:border-[#353029] dark:text-[#f3efea] dark:hover:bg-[#211e1c]";
 
@@ -152,7 +152,7 @@ export default function SignUpForm({ onSuccess }: { onSuccess?: () => void }) {
   if (isFetchingData) {
     return (
       <div className="flex flex-col items-center justify-center gap-3 py-16 text-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#c4232f]/20 border-t-[#c4232f] dark:border-t-[#e0484f]" />
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#00A69D]/20 border-t-[#00A69D] dark:border-t-[#00D2C8]" />
         <p className="text-[14px] text-[#6b655f] dark:text-[#a39b93]">Loading form data…</p>
       </div>
     );
@@ -209,9 +209,9 @@ export default function SignUpForm({ onSuccess }: { onSuccess?: () => void }) {
                   aria-current={active ? "step" : undefined}
                   className={`flex h-7 w-7 flex-none items-center justify-center rounded-full text-[13px] font-semibold transition ${
                     done
-                      ? "bg-[#c4232f] text-white dark:bg-[#e0484f]"
+                      ? "bg-[#00A69D] text-white dark:bg-[#00968D]"
                       : active
-                      ? "bg-[#c4232f] text-white ring-4 ring-[#fbe9ea] dark:bg-[#e0484f] dark:ring-[#3a1d1f]"
+                      ? "bg-[#00A69D] text-white ring-4 ring-[#E0F7F5] dark:bg-[#00968D] dark:ring-[#0B3A37]"
                       : "border border-[#d9d2ca] text-[#6b655f] dark:border-[#4a423a] dark:text-[#a39b93]"
                   }`}
                 >
@@ -228,7 +228,7 @@ export default function SignUpForm({ onSuccess }: { onSuccess?: () => void }) {
               {i < STEPS.length - 1 && (
                 <span
                   className={`mx-3 h-px flex-1 ${
-                    step > s.id ? "bg-[#c4232f] dark:bg-[#e0484f]" : "bg-[#e4dfd9] dark:bg-[#353029]"
+                    step > s.id ? "bg-[#00A69D] dark:bg-[#00968D]" : "bg-[#e4dfd9] dark:bg-[#353029]"
                   }`}
                 />
               )}

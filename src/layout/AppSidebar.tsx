@@ -401,17 +401,19 @@ const AppSidebar: React.FC = () => {
           <>
             <Image
               className="dark:hidden"
-              src="/images/logo/brand-logo.png"
-              alt="Logo"
-              width={180}
-              height={48}
+              src="/images/logo/prosper-global-logo.svg"
+              alt="Prosper Global"
+              width={150}
+              height={31}
+              unoptimized
             />
             <Image
               className="hidden dark:block"
-              src="/images/logo/brand-logo-dark.png"
-              alt="Logo"
-              width={180}
-              height={48}
+              src="/images/logo/prosper-global-logo-dark.svg"
+              alt="Prosper Global"
+              width={150}
+              height={31}
+              unoptimized
             />
           </>
         </Link>

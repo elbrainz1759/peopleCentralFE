@@ -69,18 +69,20 @@ const AppHeader: React.FC = () => {
 
           <Link href="/dashboard" className="lg:hidden">
             <Image
-              width={180}
-              height={37}
+              width={150}
+              height={31}
               className="dark:hidden"
-              src="/images/logo/brand-logo.png"
-              alt="Logo"
+              src="/images/logo/prosper-global-logo.svg"
+              alt="Prosper Global"
+              unoptimized
             />
             <Image
-              width={180}
-              height={37}
+              width={150}
+              height={31}
               className="hidden dark:block"
-              src="/images/logo/brand-logo-dark.png"
-              alt="Logo"
+              src="/images/logo/prosper-global-logo-dark.svg"
+              alt="Prosper Global"
+              unoptimized
             />
           </Link>
 

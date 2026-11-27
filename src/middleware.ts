@@ -41,7 +41,8 @@ export const config = {
          * - _next/static (static files)
          * - _next/image (image optimization files)
          * - favicon.ico (favicon file)
+         * - icon.svg (Next.js app-icon/favicon file-convention route)
          */
-        '/((?!api|_next/static|_next/image|images|favicon.ico).*)',
+        '/((?!api|_next/static|_next/image|images|favicon.ico|icon.svg).*)',
     ],
 };

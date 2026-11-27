@@ -16,10 +16,10 @@ export interface ExitPdfEmployee {
     financeStatus?: string;
 }
 
-const RED: [number, number, number] = [220, 53, 69];
+const BRAND: [number, number, number] = [0, 166, 157];
 
 const headStyles = {
-    fillColor: RED,
+    fillColor: BRAND,
     textColor: [255, 255, 255] as unknown as number[],
     fontStyle: "bold" as const,
 };

@@ -273,7 +273,7 @@ export default function ReportsPage() {
                     head: [["Employee", "Staff ID", "Department", "Leave Type", "Start", "End", "Duration", "Status", "Applied"]],
                     body: filteredLeave.map(r => [r.employeeName, r.staffId, r.department, r.leaveType, r.startDate, r.endDate, r.duration, r.status, r.appliedOn]),
                     theme: "grid",
-                    headStyles: { fillColor: [220, 53, 69], textColor: 255, fontStyle: "bold", fontSize: 8 },
+                    headStyles: { fillColor: [0, 166, 157], textColor: 255, fontStyle: "bold", fontSize: 8 },
                     styles: { fontSize: 7.5, cellPadding: 2 },
                 });
             } else {

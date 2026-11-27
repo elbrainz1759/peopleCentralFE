@@ -25,7 +25,7 @@ export default function HRDemographics() {
     const series = [44, 55, 41];
 
     const options: ApexOptions = {
-        colors: ["#D0202E", "#FF7F7F", "#FCA5A5"],
+        colors: ["#00A69D", "#5FD6CB", "#94E3DC"],
         chart: {
             fontFamily: "Outfit, sans-serif",
             type: "donut",
@@ -131,7 +131,7 @@ export default function HRDemographics() {
             <div className="flex flex-col gap-4 mt-8">
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                        <span className="block w-4 h-4 rounded-full bg-[#D0202E]"></span>
+                        <span className="block w-4 h-4 rounded-full bg-[#00A69D]"></span>
                         <span className="text-gray-600 text-theme-sm dark:text-gray-400">
                             Operations
                         </span>
@@ -142,7 +142,7 @@ export default function HRDemographics() {
                 </div>
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                        <span className="block w-4 h-4 rounded-full bg-[#FF7F7F]"></span>
+                        <span className="block w-4 h-4 rounded-full bg-[#5FD6CB]"></span>
                         <span className="text-gray-600 text-theme-sm dark:text-gray-400">
                             Finance
                         </span>
@@ -153,7 +153,7 @@ export default function HRDemographics() {
                 </div>
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                        <span className="block w-4 h-4 rounded-full bg-[#FCA5A5]"></span>
+                        <span className="block w-4 h-4 rounded-full bg-[#94E3DC]"></span>
                         <span className="text-gray-600 text-theme-sm dark:text-gray-400">
                             HR
                         </span>

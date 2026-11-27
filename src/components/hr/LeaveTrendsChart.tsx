@@ -41,7 +41,7 @@ export default function LeaveTrendsChart() {
     }, []);
 
     const options: ApexOptions = {
-        colors: ["#D0202E"],
+        colors: ["#00A69D"],
         chart: {
             fontFamily: "Outfit, sans-serif",
             type: "bar",

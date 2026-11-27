@@ -44,7 +44,7 @@ export default function StatisticsChart() {
       position: "top",
       horizontalAlign: "left",
     },
-    colors: ["#D0202E", "#F87171"], // Define line colors
+    colors: ["#00A69D", "#F87171"], // Define line colors
     chart: {
       fontFamily: "Outfit, sans-serif",
       height: 310,

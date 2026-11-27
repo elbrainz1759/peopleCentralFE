@@ -244,7 +244,7 @@ export default function LeaveHistoryTable() {
                 ["Status", record.status],
             ],
             theme: "grid",
-            headStyles: { fillColor: [220, 53, 69], textColor: 255, fontStyle: "bold" },
+            headStyles: { fillColor: [0, 166, 157], textColor: 255, fontStyle: "bold" },
             styles: { fontSize: 10 },
             columnStyles: { 0: { fontStyle: "bold", cellWidth: 55 } },
         });
@@ -268,7 +268,7 @@ export default function LeaveHistoryTable() {
             head: [["Leave Type", "Start Date", "End Date", "Duration"]],
             body: breakdownRows,
             theme: "grid",
-            headStyles: { fillColor: [220, 53, 69], textColor: 255, fontStyle: "bold" },
+            headStyles: { fillColor: [0, 166, 157], textColor: 255, fontStyle: "bold" },
             styles: { fontSize: 10 },
         });
 

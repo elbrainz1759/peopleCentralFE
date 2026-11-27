@@ -17,10 +17,10 @@ export default function AuthLayout({
         <aside className="relative hidden overflow-hidden bg-[#1d1b1a] text-[#f5f3f0] dark:bg-[#0f0d0c] lg:flex lg:flex-col lg:justify-between lg:p-12">
           <div className="inline-flex w-fit items-center rounded-2xl bg-white px-5 py-3">
             <Image
-              width={180}
-              height={64}
-              src="/images/logo/brand-logo.png"
-              alt="Mercy Corps"
+              width={150}
+              height={31}
+              src="/images/logo/prosper-global-logo.svg"
+              alt="Prosper Global"
               className="h-10 w-auto"
               unoptimized={true}
             />
@@ -42,7 +42,7 @@ export default function AuthLayout({
               "Keep staff details current in one place",
             ].map((item) => (
               <li key={item} className="flex items-start gap-3">
-                <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-[#c4232f] dark:bg-[#e0484f]" />
+                <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-[#00A69D] dark:bg-[#00D2C8]" />
                 {item}
               </li>
             ))}
@@ -58,10 +58,10 @@ export default function AuthLayout({
           <div className="mx-auto w-full max-w-[480px]">
             <Link href="/" className="mb-10 inline-flex items-center lg:hidden">
               <Image
-                width={180}
-                height={64}
-                src="/images/logo/brand-logo.png"
-                alt="Mercy Corps"
+                width={150}
+                height={31}
+                src="/images/logo/prosper-global-logo.svg"
+                alt="Prosper Global"
                 className="h-10 w-auto"
                 unoptimized={true}
               />
