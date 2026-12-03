@@ -70,6 +70,21 @@ export class leaveService {
         }
     }
 
+    // Live available hours per leave type for this staff member — accounts
+    // for hours already tied up in this year's Pending/Reviewed/Approved
+    // requests, unlike GET /leave-balances/staff/:staffId which returns the
+    // raw seeded ledger row. This is what a submission is actually checked
+    // against, so the Apply form shows this number rather than the raw one.
+    async getBalanceSummary(staffId: number): Promise<{ leaveTypeId: string; leaveTypeName: string; availableHours: number; totalHours: number }[]> {
+        try {
+            const response = await api.get<any>(`/leaves/balance-summary/${staffId}`);
+            return response?.data ?? response ?? [];
+        } catch (error) {
+            console.error('LeaveService getBalanceSummary error:', error);
+            throw error;
+        }
+    }
+
     async getUserLeaves(staffId: number, page = 1, limit = 10): Promise<any> {
         try {
             const response = await api.get<any>(`/leaves/${staffId}?page=${page}&limit=${limit}`);

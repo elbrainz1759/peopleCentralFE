@@ -1,7 +1,6 @@
 "use client";
 import React, { useState, useEffect, useCallback } from "react";
 import { leaveServiceInstance } from "@/services/leave.service";
-import { leaveBalanceService, LeaveBalance } from "@/services/leave-balance.service";
 import { userService } from "@/services/user.service";
 import { authService } from "@/services/auth.service";
 import { LeaveType, LeaveRequest } from "@/types/service.types";
@@ -69,8 +68,11 @@ export default function MultiStepLeaveForm({
     const [leaveTypes, setLeaveTypes] = useState<LeaveType[]>([]);
     const [isLoadingTypes, setIsLoadingTypes] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const [leaveBalances, setLeaveBalances] = useState<LeaveBalance[]>([]);
+    const [balanceSummary, setBalanceSummary] = useState<
+        { leaveTypeId: string; leaveTypeName: string; availableHours: number; totalHours: number }[]
+    >([]);
     const [isLoadingBalances, setIsLoadingBalances] = useState(false);
+    const [submitError, setSubmitError] = useState<string | null>(null);
     const [employees, setEmployees] = useState<any[]>([]);
     const [isLoadingEmployees, setIsLoadingEmployees] = useState(false);
     const [supportingDocument, setSupportingDocument] = useState<File | null>(null);
@@ -153,9 +155,8 @@ export default function MultiStepLeaveForm({
             const currentUser = authService.getCurrentUser();
             const staffId = currentUser?.staff_id || currentUser?.id;
             if (!staffId) return;
-            const response = await leaveBalanceService.getLeaveBalanceByStaffId(staffId);
-            const balancesData = response.data || response || [];
-            setLeaveBalances(Array.isArray(balancesData) ? balancesData : []);
+            const summary = await leaveServiceInstance.getBalanceSummary(staffId);
+            setBalanceSummary(Array.isArray(summary) ? summary : []);
         } catch {
             toast.error("Could not load leave balances");
         } finally {
@@ -242,8 +243,8 @@ export default function MultiStepLeaveForm({
         return Object.keys(newErrors).length === 0;
     };
 
-    const nextStep = () => { if (validateStep()) { setErrors({}); setStep((prev) => prev + 1); } };
-    const prevStep = () => { setErrors({}); setStep((prev) => prev - 1); };
+    const nextStep = () => { if (validateStep()) { setErrors({}); setSubmitError(null); setStep((prev) => prev + 1); } };
+    const prevStep = () => { setErrors({}); setSubmitError(null); setStep((prev) => prev - 1); };
 
     const submitGrouped = async (staffId: number) => {
         const handoverNotes = formData.handoverEntries
@@ -268,6 +269,8 @@ export default function MultiStepLeaveForm({
     };
 
     const handleSubmit = async () => {
+        setSubmitError(null);
+
         if (proxyMode) {
             if (!proxyEmployeeId) { toast.error("Please select the employee you are applying on behalf of."); return; }
             if (formData.dates.some((d: any) => !d.leaveTypeId || !d.startDate || !d.endDate)) { toast.error("Please complete all leave rows."); return; }
@@ -279,7 +282,9 @@ export default function MultiStepLeaveForm({
                 toast.success(`Leave application(s) submitted on behalf of ${empName(proxyEmp) || "employee"}.`);
                 onClose();
             } catch (error: any) {
-                toast.error(error?.response?.data?.message || error?.message || "Failed to submit leave application");
+                const message = error?.response?.data?.message || error?.message || "Failed to submit leave application";
+                toast.error(message);
+                setSubmitError(message);
             } finally { setIsSubmitting(false); }
             return;
         }
@@ -314,7 +319,9 @@ export default function MultiStepLeaveForm({
             toast.success("Leave application submitted successfully!");
             onClose();
         } catch (error: any) {
-            toast.error(error?.response?.data?.message || error?.message || "Failed to submit leave application");
+            const message = error?.response?.data?.message || error?.message || "Failed to submit leave application";
+            toast.error(message);
+            setSubmitError(message);
         } finally { setIsSubmitting(false); }
     };
 
@@ -375,26 +382,27 @@ export default function MultiStepLeaveForm({
                             <h4 className="text-sm font-semibold text-blue-900 dark:text-blue-100 mb-3">Your Current Leave Balances</h4>
                             {isLoadingBalances ? (
                                 <div className="text-sm text-blue-700 dark:text-blue-300">Loading leave balances...</div>
-                            ) : leaveBalances.length === 0 ? (
+                            ) : balanceSummary.length === 0 ? (
                                 <div className="text-sm text-blue-700 dark:text-blue-300">No leave balances found. Please contact HR.</div>
                             ) : (
                                 <div className="space-y-2">
-                                    {leaveBalances.map((balance) => {
-                                        const remainingHours = parseFloat(balance.remaining_hours || '0');
-                                        const totalHours = parseFloat(balance.total_hours || '0');
-                                        const usagePercentage = totalHours > 0 ? ((totalHours - remainingHours) / totalHours) * 100 : 0;
-                                        const typeName = balance.leave_type_name
-                                            || leaveTypes.find((t: any) => t.id === balance.leave_type_id || t.unique_id === balance.leave_type_id)?.name
-                                            || `Leave Type ${balance.leave_type_id}`;
+                                    {/* Shows live available hours — accounts for hours already tied up
+                                        in this year's Pending/Reviewed requests, so this is always the
+                                        real number a submission will be checked against (never the
+                                        misleadingly-higher raw seeded balance). */}
+                                    {balanceSummary.map((balance) => {
+                                        const availableHours = Math.max(balance.availableHours, 0);
+                                        const totalHours = balance.totalHours;
+                                        const usagePercentage = totalHours > 0 ? ((totalHours - availableHours) / totalHours) * 100 : 0;
                                         return (
-                                            <div key={balance.id} className="flex justify-between items-center text-sm">
-                                                <span className="font-medium text-blue-800 dark:text-blue-200">{typeName}</span>
+                                            <div key={balance.leaveTypeId} className="flex justify-between items-center text-sm">
+                                                <span className="font-medium text-blue-800 dark:text-blue-200">{balance.leaveTypeName}</span>
                                                 <div className="flex items-center gap-3">
-                                                    <span className="text-blue-700 dark:text-blue-300">{remainingHours.toFixed(2)}h remaining of {totalHours.toFixed(2)}h</span>
+                                                    <span className="text-blue-700 dark:text-blue-300">{availableHours.toFixed(2)}h available of {totalHours.toFixed(2)}h</span>
                                                     <div className="w-20 bg-blue-200 dark:bg-blue-800 rounded-full h-2">
                                                         <div
                                                             className={`h-2 rounded-full ${usagePercentage >= 80 ? 'bg-red-500' : usagePercentage >= 60 ? 'bg-yellow-500' : 'bg-green-500'}`}
-                                                            style={{ width: `${Math.min(usagePercentage, 100)}%` }}
+                                                            style={{ width: `${Math.min(Math.max(usagePercentage, 0), 100)}%` }}
                                                         />
                                                     </div>
                                                 </div>
@@ -614,6 +622,11 @@ export default function MultiStepLeaveForm({
                 return (
                     <div className="space-y-4 animate-fadeIn">
                         <h4 className="font-medium text-gray-800 dark:text-white/90">Review Application</h4>
+                        {submitError && (
+                            <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-800 dark:bg-red-900/20 dark:text-red-300">
+                                {submitError}
+                            </div>
+                        )}
                         {proxyMode && proxyEmployeeId && (() => {
                             const emp = employees.find((e: any) => String(e.unique_id ?? e.id) === proxyEmployeeId);
                             return emp ? (
