@@ -85,6 +85,31 @@ export class leaveService {
         }
     }
 
+    // External (unregistered) supervisor review — no auth, the token itself
+    // is the credential. Used by the public /leave/external-review/[token]
+    // page, not anywhere behind the normal admin login.
+    async getExternalReview(token: string): Promise<any> {
+        try {
+            return await api.get<any>(`/leaves/external-review/${token}`);
+        } catch (error) {
+            console.error('LeaveService getExternalReview error:', error);
+            throw error;
+        }
+    }
+
+    async submitExternalReview(
+        token: string,
+        action: 'approve' | 'reject',
+        comments?: string,
+    ): Promise<any> {
+        try {
+            return await api.post<any>(`/leaves/external-review/${token}`, { action, comments });
+        } catch (error) {
+            console.error('LeaveService submitExternalReview error:', error);
+            throw error;
+        }
+    }
+
     async getUserLeaves(staffId: number, page = 1, limit = 10): Promise<any> {
         try {
             const response = await api.get<any>(`/leaves/${staffId}?page=${page}&limit=${limit}`);

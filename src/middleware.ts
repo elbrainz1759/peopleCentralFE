@@ -12,10 +12,21 @@ export function middleware(request: NextRequest) {
 
     const isPublicRoute = publicRoutes.includes(pathname);
 
+    // External (unregistered) supervisors approve/reject by clicking a
+    // one-time emailed link — they have no People Central account to log
+    // into, so this route is always accessible regardless of auth state
+    // (unlike publicRoutes above, an already-logged-in HR user who clicks
+    // the same link shouldn't be bounced away from it either).
+    const isExternalReview = pathname.startsWith('/leave/external-review/');
+
     // If the user is unauthenticated and trying to access a protected route
-    if (!token && !isPublicRoute) {
+    if (!token && !isPublicRoute && !isExternalReview) {
         // Redirect to signin (now at root)
         return NextResponse.redirect(new URL('/', request.url));
+    }
+
+    if (isExternalReview) {
+        return NextResponse.next();
     }
 
     // Allow authenticated users to access the change-password page freely

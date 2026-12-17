@@ -20,6 +20,8 @@ export default function EditEmployeeForm({ employee, onSuccess }: EditEmployeeFo
         designation: employee.designation || "",
         locationId: employee.location || "",
         supervisorId: employee.supervisor || "",
+        externalSupervisorName: employee.external_supervisor_name || "",
+        externalSupervisorEmail: employee.external_supervisor_email || "",
         programId: employee.program || "",
         departmentId: employee.department || "",
         countryId: employee.country || "",
@@ -106,6 +108,8 @@ export default function EditEmployeeForm({ employee, onSuccess }: EditEmployeeFo
                 designation: formData.designation,
                 locationId: formData.locationId,
                 supervisorId: formData.supervisorId,
+                externalSupervisorName: formData.externalSupervisorName || undefined,
+                externalSupervisorEmail: formData.externalSupervisorEmail || undefined,
                 programId: formData.programId,
                 departmentId: formData.departmentId,
                 countryId: formData.countryId,
@@ -250,6 +254,35 @@ export default function EditEmployeeForm({ employee, onSuccess }: EditEmployeeFo
                                     className="w-full h-11 rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm text-gray-700 outline-none transition-all focus:border-brand-500 focus:ring-2 focus:ring-brand-500/10 dark:border-gray-800 dark:bg-gray-950 dark:text-gray-300"
                                 />
                             )}
+                        </div>
+
+                        <div className="sm:col-span-2">
+                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                External Supervisor <span className="font-normal text-gray-400">(only if they have no Supervisor selected above and no People Central account)</span>
+                            </label>
+                            <p className="mb-2 text-xs text-gray-500 dark:text-gray-400">
+                                For regional/field staff whose real supervisor isn&apos;t registered here — they&apos;ll get a one-time email link to approve or reject this employee&apos;s leave requests, no login required.
+                            </p>
+                            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                <input
+                                    name="externalSupervisorName"
+                                    id="edit_externalSupervisorName"
+                                    type="text"
+                                    placeholder="Supervisor's full name"
+                                    value={formData.externalSupervisorName}
+                                    onChange={handleInputChange}
+                                    className="w-full h-11 rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm text-gray-700 outline-none transition-all focus:border-brand-500 focus:ring-2 focus:ring-brand-500/10 dark:border-gray-800 dark:bg-gray-950 dark:text-gray-300"
+                                />
+                                <input
+                                    name="externalSupervisorEmail"
+                                    id="edit_externalSupervisorEmail"
+                                    type="email"
+                                    placeholder="supervisor@example.com"
+                                    value={formData.externalSupervisorEmail}
+                                    onChange={handleInputChange}
+                                    className="w-full h-11 rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm text-gray-700 outline-none transition-all focus:border-brand-500 focus:ring-2 focus:ring-brand-500/10 dark:border-gray-800 dark:bg-gray-950 dark:text-gray-300"
+                                />
+                            </div>
                         </div>
 
                         <div>

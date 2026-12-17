@@ -38,6 +38,8 @@ export interface EmployeeCreateRequest {
     designation?: string;
     locationId: string;
     supervisorId?: string;
+    externalSupervisorName?: string;
+    externalSupervisorEmail?: string;
     programId: string;
     departmentId: string;
     countryId: string;
@@ -70,6 +72,8 @@ export interface Employee {
     supervisor_last_name?: string | null;
     supervisor_name?: string | null;
     supervisor_email?: string | null;
+    external_supervisor_name?: string | null;
+    external_supervisor_email?: string | null;
     // Optional fields that might be mapped or provided by transition
     designation?: string;
     supervisor_id?: number;
