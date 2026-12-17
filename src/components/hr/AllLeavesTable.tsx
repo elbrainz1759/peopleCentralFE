@@ -8,8 +8,10 @@ import {
 import Badge from "../ui/badge/Badge";
 import { getAuthUser, hasRole } from "@/utils/authUser";
 import WorkflowBanner, { LEAVE_WORKFLOW_STEPS } from "@/components/shared/WorkflowBanner";
+import { downloadLeavePDF, LeavePdfRecord } from "@/utils/leavePdf";
+import { DownloadIcon } from "@/icons";
 
-interface LeaveStatusRecord {
+interface LeaveStatusRecord extends LeavePdfRecord {
     key: string;
     employeeName: string;
     department: string;
@@ -41,7 +43,8 @@ export default function AllLeavesTable() {
     const [authUser, setAuthUser] = useState<any>(null);
 
     useEffect(() => { setAuthUser(getAuthUser()); }, []);
-    const isAuthorized = hasRole(authUser, ["HR", "HR Lead", "Superadmin", "Operation", "Finance"]);
+    const isAuthorized = hasRole(authUser, ["HR", "HR Lead", "Snr HR Manager", "Superadmin", "Operation", "Finance"]);
+    const canDownload = hasRole(authUser, ["HR", "HR Lead", "Snr HR Manager", "Superadmin"]);
 
     const fetchAll = async () => {
         setIsLoading(true);
@@ -53,9 +56,27 @@ export default function AllLeavesTable() {
                 department: item.department_name ?? "Unit",
                 leaveType: [...new Set((item.durations ?? []).map((d: any) => d.leave_type_name).filter(Boolean))].join(", ")
                     || item.leave_type_name || "Other",
-                status: leaveStatusLabel(item.status),
+                // Kept raw (Pending/Reviewed/Approved/Rejected) — leaveStatusLabel()
+                // is applied only at render time so the PDF's own status
+                // branching (and this table's own) see the real value.
+                status: item.status,
                 dateCreated: new Date(item.created_at).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
                 sortDate: new Date(item.created_at).getTime(),
+                startDate: item.durations?.[0]?.start_date ? new Date(item.durations[0].start_date).toLocaleDateString() : "-",
+                endDate: item.durations?.[0]?.end_date ? new Date(item.durations[0].end_date).toLocaleDateString() : "-",
+                duration: `${item.total_hours || 0} Hours`,
+                reason: item.reason,
+                appliedOn: item.created_at ? new Date(item.created_at).toLocaleDateString() : "-",
+                handoverNotes: item.handover_note,
+                durations: item.durations ?? [],
+                reviewedByName: item.reviewed_by_name,
+                reviewedByDesignation: item.reviewed_by_designation,
+                dateReviewed: item.date_reviewed,
+                approvedByName: item.approved_by_name,
+                approvedByDesignation: item.approved_by_designation,
+                dateApproved: item.date_approved,
+                rejectedByName: item.rejected_by_name,
+                dateRejected: item.date_rejected,
             }));
             setRecords(mapped.sort((a, b) => b.sortDate - a.sortDate));
         } catch {
@@ -77,7 +98,7 @@ export default function AllLeavesTable() {
             <div className="rounded-2xl border border-gray-200 bg-white p-10 text-center dark:border-gray-800 dark:bg-white/[0.03]">
                 <p className="text-lg font-semibold text-gray-800 dark:text-white/90">Access Restricted</p>
                 <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                    All Leaves is only available to HR, HR Lead, Operations, Finance and Superadmin.
+                    All Leaves is only available to HR, HR Lead, Snr HR Manager, Operations, Finance and Superadmin.
                 </p>
             </div>
         );
@@ -104,16 +125,19 @@ export default function AllLeavesTable() {
                 <Table>
                     <TableHeader className="border-gray-100 dark:border-gray-800 border-y">
                         <TableRow>
-                            {["Employee", "Department", "Leave Type", "Date", "Status"].map(h => (
+                            {[
+                                "Employee", "Department", "Leave Type", "Date", "Status",
+                                ...(canDownload ? ["Form"] : []),
+                            ].map(h => (
                                 <TableCell key={h} isHeader className="py-3 font-medium text-gray-500 text-start text-theme-xs dark:text-gray-400 whitespace-nowrap">{h}</TableCell>
                             ))}
                         </TableRow>
                     </TableHeader>
                     <TableBody className="divide-y divide-gray-100 dark:divide-gray-800">
                         {isLoading ? (
-                            <TableRow><TableCell colSpan={5} className="py-10 text-center text-gray-400">Loading...</TableCell></TableRow>
+                            <TableRow><TableCell colSpan={canDownload ? 6 : 5} className="py-10 text-center text-gray-400">Loading...</TableCell></TableRow>
                         ) : filtered.length === 0 ? (
-                            <TableRow><TableCell colSpan={5} className="py-10 text-center text-gray-400">No leave requests found.</TableCell></TableRow>
+                            <TableRow><TableCell colSpan={canDownload ? 6 : 5} className="py-10 text-center text-gray-400">No leave requests found.</TableCell></TableRow>
                         ) : filtered.map((r) => (
                             <TableRow key={r.key}>
                                 <TableCell className="py-3">
@@ -123,8 +147,22 @@ export default function AllLeavesTable() {
                                 <TableCell className="py-3 text-gray-500 text-theme-sm dark:text-gray-400 whitespace-nowrap">{r.leaveType}</TableCell>
                                 <TableCell className="py-3 text-gray-500 text-theme-sm dark:text-gray-400 whitespace-nowrap">{r.dateCreated}</TableCell>
                                 <TableCell className="py-3">
-                                    <Badge size="sm" color={leaveStatusColor(r.status === "Awaiting HR" ? "Reviewed" : r.status)}>{r.status}</Badge>
+                                    <Badge size="sm" color={leaveStatusColor(r.status)}>{leaveStatusLabel(r.status)}</Badge>
                                 </TableCell>
+                                {canDownload && (
+                                    <TableCell className="py-3">
+                                        <button
+                                            onClick={() => {
+                                                downloadLeavePDF(r, r.employeeName, r.department);
+                                                toast.success("Leave PDF downloaded.");
+                                            }}
+                                            title="Download leave form"
+                                            className="flex items-center justify-center rounded-lg border border-gray-200 p-1.5 text-gray-500 hover:bg-gray-50 hover:text-gray-700 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-white/5"
+                                        >
+                                            <DownloadIcon className="h-4 w-4" />
+                                        </button>
+                                    </TableCell>
+                                )}
                             </TableRow>
                         ))}
                     </TableBody>
