@@ -169,7 +169,7 @@ export default function AddEmployeeForm({ onSuccess }: { onSuccess?: () => void 
                             name="email"
                             id="email"
                             type="email"
-                            placeholder="john.doe@mercycorps.org"
+                            placeholder="john.doe@prosperglobal.org"
                             value={formData.email}
                             onChange={handleInputChange}
                             required

@@ -177,7 +177,7 @@ export default function EditEmployeeForm({ employee, onSuccess }: EditEmployeeFo
                             name="email"
                             id="edit_email"
                             type="email"
-                            placeholder="john.doe@mercycorps.org"
+                            placeholder="john.doe@prosperglobal.org"
                             value={formData.email}
                             onChange={handleInputChange}
                             required

@@ -321,7 +321,7 @@ export default function UserTable() {
 
                     <div>
                         <Label>Email Address</Label>
-                        <Input type="email" placeholder="you@mercycorps.org"
+                        <Input type="email" placeholder="you@prosperglobal.org"
                             value={editForm.email}
                             onChange={(e) => setEditForm(p => ({ ...p, email: e.target.value }))} />
                     </div>

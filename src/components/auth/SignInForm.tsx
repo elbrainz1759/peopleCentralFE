@@ -47,7 +47,7 @@ export default function SignInForm() {
           Welcome back
         </h1>
         <p className="mt-2 text-[15px] text-[#6b655f] dark:text-[#a39b93]">
-          Sign in with your Mercy Corps email.
+          Sign in with your Prosper Global email.
         </p>
       </div>
 
@@ -69,7 +69,7 @@ export default function SignInForm() {
             id="signin-email"
             type="email"
             autoComplete="email"
-            placeholder="you@mercycorps.org"
+            placeholder="you@prosperglobal.org"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required

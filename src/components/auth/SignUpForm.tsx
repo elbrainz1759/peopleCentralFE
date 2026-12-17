@@ -64,7 +64,7 @@ export default function SignUpForm({ onSuccess }: { onSuccess?: () => void }) {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const isMercyEmail = (email: string) => /^[^@]+@mercycorps\.org$/i.test(email);
+  const isProsperGlobalEmail = (email: string) => /^[^@]+@prosperglobal\.org$/i.test(email);
 
   // Validates the fields on the current step before moving forward.
   const validateStep = (current: 1 | 2): string | null => {
@@ -72,7 +72,7 @@ export default function SignUpForm({ onSuccess }: { onSuccess?: () => void }) {
       if (!formData.firstName.trim() || !formData.lastName.trim()) return "Enter your first and last name.";
       if (!formData.staffId.trim()) return "Enter your staff ID.";
       if (!formData.email.trim()) return "Enter your work email.";
-      if (!isMercyEmail(formData.email)) {
+      if (!isProsperGlobalEmail(formData.email)) {
         setShowEmailModal(true);
         return null;
       }
@@ -93,7 +93,7 @@ export default function SignUpForm({ onSuccess }: { onSuccess?: () => void }) {
       setError(problem);
       return;
     }
-    if (step === 1 && !isMercyEmail(formData.email)) return;
+    if (step === 1 && !isProsperGlobalEmail(formData.email)) return;
     setError(null);
     setStep((s) => (s === 1 ? 2 : 3));
   };
@@ -103,7 +103,7 @@ export default function SignUpForm({ onSuccess }: { onSuccess?: () => void }) {
     setIsSubmitting(true);
     setError(null);
 
-    if (!isMercyEmail(formData.email)) {
+    if (!isProsperGlobalEmail(formData.email)) {
       setShowEmailModal(true);
       setIsSubmitting(false);
       return;
@@ -182,9 +182,9 @@ export default function SignUpForm({ onSuccess }: { onSuccess?: () => void }) {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
               </svg>
             </div>
-            <h3 className="text-[16px] font-semibold text-[#1d1b1a] dark:text-[#f3efea]">Use your Mercy Corps email</h3>
+            <h3 className="text-[16px] font-semibold text-[#1d1b1a] dark:text-[#f3efea]">Use your Prosper Global email</h3>
             <p className="mt-1.5 text-[14px] text-[#6b655f] dark:text-[#a39b93]">
-              Only <span className="font-semibold text-[#c4232f] dark:text-[#e0484f]">@mercycorps.org</span> addresses can register.
+              Only <span className="font-semibold text-[#c4232f] dark:text-[#e0484f]">@prosperglobal.org</span> addresses can register.
             </p>
             <button
               type="button"
@@ -282,9 +282,9 @@ export default function SignUpForm({ onSuccess }: { onSuccess?: () => void }) {
             </div>
             <div className="grid gap-2">
               <label htmlFor="su-email" className={labelClass}>Work email{requiredMark}</label>
-              <input id="su-email" type="email" name="email" placeholder="you@mercycorps.org" autoComplete="email"
+              <input id="su-email" type="email" name="email" placeholder="you@prosperglobal.org" autoComplete="email"
                 value={formData.email} onChange={handleInputChange} className={fieldClass} />
-              <span className="text-[12px] text-[#6b655f] dark:text-[#a39b93]">Must end in @mercycorps.org</span>
+              <span className="text-[12px] text-[#6b655f] dark:text-[#a39b93]">Must end in @prosperglobal.org</span>
             </div>
             <button type="submit" className={primaryBtn}>Continue</button>
           </>
